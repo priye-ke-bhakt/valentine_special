@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin:0;
+  font-family: "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",Arial,sans-serif;
+
+  background:pink;
+  overflow:hidden;
+}
+
+.card {
+  background:white;
+  width:90%;
+  max-width:500px;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+
+img {
+  width:180px;
+  border-radius:15px;
+}
+
+button {
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  font-size:16px;
+  cursor:pointer;
+  margin:10px;
+}
+
+.yes { background:#ff4d6d;color:white; }
+.no { background:#ddd; position:absolute; }
+
+.heart, .confetti {
+  position:absolute;
+  pointer-events:none;
+}
+
+.heart {
+  color:#ff4d6d;
+  font-size:18px;
+  animation:fall linear forwards;
+}
+
+.confetti {
+  width:8px;
+  height:8px;
+  animation:burst 1.2s ease-out forwards;
+}
+
+@keyframes fall {
+  from {transform:translateY(-10vh);}
+  to {transform:translateY(110vh);}
+}
+
+@keyframes burst {
+  to {
+    transform:translate(var(--x),var(--y)) rotate(720deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="page1">
+  <h2>Hii Babe 👋</h2>
+  <img src="https://media1.tenor.com/m/gRcOi64o3oAAAAAC/crunchycat-luna.gif">
+  <br>
+  <button onclick="goToValentine()">Next ❤️</button>
+</div>
+
+<div class="card" id="page2" style="display:none;">
+  <h2>Will you be my Valentine? 🌹</h2>
+  <img id="gif" src="https://media1.tenor.com/m/2p-gyv6K1YQAAAAd/pes.gif">
+  <br>
+  <button class="yes" onclick="yes()">Yes 💗</button>
+  <button class="no" id="noBtn" onclick="no()">No 🙈</button>
+  <p id="text"></p>
+</div>
+
+<div class="card" id="page3" style="display:none;">
+  <h2>Love You So Muchhhhhhh!!!!!!! 💖</h2>
+  <img src="https://media1.tenor.com/m/97hqGSEC6ucAAAAC/dog-happy-happy-dog-jumping.gif">
+</div>
+
+<script>
+const noTexts = [
+  'Pretty please <span style="font-size:22px;">&#3232;&#9581;&#9583;&#3232;</span>',
+  'Think again <span style="font-size:22px;">(&#160;≧Д≦)</span>',
+  'Pleaseeeee <span style="font-size:22px;">(╥﹏╥)</span>'
+];
+const gifs = [
+  "https://media1.tenor.com/m/aC4lUND6reYAAAAd/sullimvs-jinrinotes.gif",
+  "https://media.tenor.com/_brRB_jf-gIAAAAj/dog.gif",
+  "https://media.tenor.com/RUd2klwr7t4AAAAj/haleys-ouo.gif"
+];
+
+let tries = 0;
+
+function goToValentine(){
+  page1.style.display="none";
+  page2.style.display="block";
+}
+
+function no(){
+  text.innerHTML = noTexts[tries%3];
+  gif.src=gifs[tries%3];
+
+  const btn=noBtn;
+  btn.style.left=Math.random()*250+"px";
+  btn.style.top=Math.random()*150+"px";
+
+  tries++;
+}
+
+function yes(){
+  page2.style.display="none";
+  page3.style.display="block";
+  confettiBurst();
+}
+
+/* ❤️ Falling hearts */
+function hearts(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=4+Math.random()*3+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+}
+setInterval(hearts,300);
+
+/* 🎉 Confetti burst */
+function confettiBurst(){
+  for(let i=0;i<120;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+
+    c.style.background=`hsl(${Math.random()*360},80%,60%)`;
+
+    const x=(Math.random()-0.5)*600+"px";
+    const y=(Math.random()-0.5)*600+"px";
+
+    c.style.setProperty("--x",x);
+    c.style.setProperty("--y",y);
+
+    c.style.left="50%";
+    c.style.top="50%";
+
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),1200);
+  }
+}
+</script>
+
+</body>
+</html>
